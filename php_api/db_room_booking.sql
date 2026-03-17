@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 17, 2026 at 12:09 PM
+-- Generation Time: Mar 17, 2026 at 09:09 AM
 -- Server version: 10.4.27-MariaDB
 -- PHP Version: 8.1.12
 
@@ -41,7 +41,8 @@ CREATE TABLE `bookings` (
 --
 
 INSERT INTO `bookings` (`id`, `room_id`, `user_name`, `booking_date`, `start_time`, `end_time`) VALUES
-(1, 1, 'h', '2026-03-18', '07:48:00', '17:48:00');
+(2, 1, 'manuswin dabutsa', '2026-03-18', '14:15:00', '20:40:00'),
+(3, 3, 'manuswin dabutsa', '2026-03-19', '15:06:00', '22:06:00');
 
 -- --------------------------------------------------------
 
@@ -62,11 +63,11 @@ CREATE TABLE `rooms` (
 --
 
 INSERT INTO `rooms` (`id`, `room_name`, `capacity`, `location`, `image`) VALUES
-(1, 'Meeting Room A', 20, 'Building A ชั้น 1', 'roomA.jpg'),
-(2, 'Meeting Room B', 15, 'Building A ชั้น 2', 'roomB.jpg'),
-(3, 'Conference Room C', 30, 'Building B ชั้น 3', 'roomC.jpg'),
-(4, 'Training Room D', 40, 'Building C ชั้น 1', 'roomD.jpg'),
-(5, 'Executive Room E', 10, 'Building D ชั้น 2', 'roomE.jpg');
+(1, 'Meeting Room A', 20, 'Building A ชั้น 1', 'r1.jpg'),
+(2, 'Meeting Room B', 15, 'Building A ชั้น 2', 'r2.jpg'),
+(3, 'Conference Room C', 30, 'Building B ชั้น 3', 'r3.jpg'),
+(4, 'Training Room D', 40, 'Building C ชั้น 1', 'r4.jpg'),
+(5, 'Executive Room E', 10, 'Building D ชั้น 2', 'r5.jpg');
 
 -- --------------------------------------------------------
 
@@ -86,7 +87,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `username`, `password`) VALUES
-(1, 'yanapat ngoendee', 'admin', '1234');
+(1, 'manuswin dabutsa', 'admin', '1234');
 
 --
 -- Indexes for dumped tables
@@ -119,7 +120,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `rooms`
