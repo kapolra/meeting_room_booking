@@ -1,106 +1,105 @@
 import 'package:flutter/material.dart';
+import 'Login.dart'; 
+import 'register.dart'; 
 
-
-import 'Login.dart';
-
-// สร้างหน้า HomePage (หน้าแรก)
 class homepage2 extends StatelessWidget {
   const homepage2({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // 🔹 AppBar = แถบด้านบนของแอป
-      backgroundColor: const Color.fromARGB(255, 231, 238, 173), // ✅ ใส่ตรงนี้
       appBar: AppBar(
-        title: const Text('หน้าแรก'),
-        backgroundColor: const Color.fromARGB(255, 174, 175, 99),
-        foregroundColor: Colors.white, // ✅ สีไอคอน + ข้อความ
+        title: const Text("Meeting Room Booking"),
+        backgroundColor: Colors.blueAccent,
       ),
 
-      // 🔹 Drawer = เมนูด้านข้าง (เลื่อนจากซ้าย)
+      // แถบเมนูข้าง (Drawer)
       drawer: Drawer(
         child: ListView(
-          padding: EdgeInsets.zero, // เอาช่องว่างด้านบนออก
+          padding: EdgeInsets.zero,
           children: [
-            // 🔸 Header ของ Drawer (ส่วนหัว)
-            const UserAccountsDrawerHeader(
-              accountName: Text('Aj YAO'), // ชื่อผู้ใช้
-              accountEmail: Text('aj@example.com'), // อีเมล
-              currentAccountPicture: CircleAvatar(
-                child: Icon(Icons.person), // ไอคอนโปรไฟล์
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.blueAccent),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.account_circle, size: 60, color: Colors.white),
+                  SizedBox(height: 10),
+                  Text("เมนูหลัก", style: TextStyle(color: Colors.white, fontSize: 20)),
+                ],
               ),
             ),
-
-            // 🔸 เมนู: หน้าแรก
             ListTile(
-              leading: const Icon(Icons.home), // ไอคอน
-              title: const Text('หน้าแรก'), // ข้อความเมนู
+              leading: const Icon(Icons.home),
+              title: const Text('หน้าแรก'),
               onTap: () {
                 Navigator.pop(context); // ปิด Drawer
               },
             ),
-
-            // 🔸 เมนู: ไปหน้า Page 1
-            
-
-            // 🔸 เมนู: ไปหน้า Page 2
-            
+            ListTile(
+              leading: const Icon(Icons.app_registration),
+              title: const Text('Register'),
+              onTap: () {
+                Navigator.pop(context); 
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const RegisterPage()),
+                );
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.login),
+              title: const Text('เข้าสู่ระบบ'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                );
+              },
+            ),
           ],
         ),
       ),
 
-      // 🔹 Body = ส่วนเนื้อหาหลักของหน้า
-      body: SingleChildScrollView(
+      body: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.blueAccent, Colors.white],
+          ),
+        ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const SizedBox(height: 80),
-            //////////////////////////////////////////////////
-            // 🖼 รูปจาก assets
-            //////////////////////////////////////////////////
-            Center(
-              child: Image.asset(
-                'php_api/images/hmr.jpg',
-                width: 400,
-                height: 200,
-                fit: BoxFit.cover,
-              ),
-            ),
-
+            const Icon(Icons.business_center, size: 100, color: Colors.white),
             const SizedBox(height: 20),
-
-            //////////////////////////////////////////////////
-            // 📝 ข้อความ
-            //////////////////////////////////////////////////
             const Text(
-              'ยินดีต้อนรับเข้าสู่ระบบ',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              "ระบบจองห้องประชุม",
+              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white),
             ),
-
-            const SizedBox(height: 20),
-
-            //////////////////////////////////////////////////
-            // 🔘 ปุ่ม Login
-            //////////////////////////////////////////////////
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30),
-              child: SizedBox(
-                // width: double.infinity,
-                // height: 50,
-                child: ElevatedButton.icon(
-                  icon: const Icon(Icons.login),
-                  label: const Text('เข้าสู่ระบบ'),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const LoginPage()),
-                    );
-                  },
-                ),
-              ),
-            ),
-
             const SizedBox(height: 30),
+            
+            // ตรวจสอบตัวพิมพ์ใหญ่-เล็กตรง onPressed
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.blueAccent,
+                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+              ),
+              child: const Text("Get Started", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
           ],
         ),
       ),
