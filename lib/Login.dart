@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_booking/room_list.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'main.dart';
+
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -34,7 +34,7 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     try {
-      var url = Uri.parse("http://localhost/meeting_room-booking-main/php_api/login.php");
+      var url = Uri.parse("http://localhost/meeting_room_booking/php_api/login.php");
 
       var response = await http.post(
         url,

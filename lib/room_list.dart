@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_booking/login.dart';
+import 'homepage.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'booking_page.dart';
 import 'booking_list.dart';
 
+
 //////////////////////////////////////////////////////////////
 // API URL
 //////////////////////////////////////////////////////////////
 
-const String baseUrl = "http://localhost/meeting_room-booking-main/php_api/";
+const String baseUrl = "http://localhost/meeting_room_booking/php_api/";
 
 //////////////////////////////////////////////////////////////
 // ROOM LIST PAGE
@@ -131,7 +132,7 @@ return Scaffold(
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (_) => const LoginPage(),
+              builder: (_) => const homepage2(),
             ),
             (route) => false,
           );
